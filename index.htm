@@ -96,6 +96,105 @@
         </footer>
     </main>
 
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 transform transition-all">
+            <h3 id="modal-titulo" class="text-lg font-bold text-slate-800 mb-2">Confirmar ação</h3>
+            <p id="modal-mensagem" class="text-sm text-slate-600 mb-6">Tem certeza que deseja continuar?</p>
+            <div class="flex items-center justify-end gap-3">
+                <button 
+                    id="btn-modal-cancelar" 
+                    class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                    Cancelar
+                </button>
+                <button 
+                    id="btn-modal-confirmar" 
+                    class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm cursor-pointer">
+                    Sim, confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Modificar Pontos -->
+    <div id="modal-modificar-pontos" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 transform transition-all">
+            <h3 class="text-lg font-bold text-slate-800 mb-1">Modificar pontos</h3>
+            <p id="modificar-pontos-nome" class="text-sm text-slate-500 mb-4">Jogador</p>
+            <form id="form-modificar-pontos">
+                <!-- Seletor de Operação (resolve o problema de teclados sem tecla "-") -->
+                <div class="grid grid-cols-2 gap-2 mb-4">
+                    <button
+                        type="button"
+                        id="btn-op-somar"
+                        class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5 bg-emerald-50 border-emerald-500 text-emerald-700">
+                        <span>+</span> Adicionar
+                    </button>
+                    <button
+                        type="button"
+                        id="btn-op-subtrair"
+                        class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5 bg-slate-50 border-slate-200 text-slate-600">
+                        <span>−</span> Remover
+                    </button>
+                </div>
+
+                <label for="input-valor-pontos" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+                    Quantidade de pontos
+                </label>
+                <input
+                    type="number"
+                    id="input-valor-pontos"
+                    inputmode="decimal"
+                    placeholder="Ex: 10"
+                    step="any"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-slate-800 font-semibold text-lg mb-2"
+                >
+                <p id="erro-valor-pontos" class="text-red-500 text-xs mb-4 hidden font-medium">
+                    Digite um número válido diferente de zero.
+                </p>
+                <div class="flex items-center justify-end gap-3 mt-4">
+                    <button
+                        type="button"
+                        id="btn-modificar-cancelar"
+                        class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button
+                        type="submit"
+                        class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm cursor-pointer">
+                        Aplicar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Histórico de Pontos -->
+    <div id="modal-historico" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 transform transition-all flex flex-col max-h-[80vh]">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Histórico de pontos</h3>
+                    <p id="historico-nome" class="text-sm text-slate-500">Jogador</p>
+                </div>
+                <button
+                    id="btn-fechar-historico"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+                    title="Fechar">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+            <ul id="lista-historico" class="space-y-2 overflow-y-auto flex-1 pr-1">
+                <!-- Preenchido via JavaScript -->
+            </ul>
+            <p id="historico-vazio" class="text-sm text-slate-400 text-center py-6 hidden">
+                Nenhuma modificação registrada ainda.
+            </p>
+        </div>
+    </div>
+
     <!-- Lógica em JavaScript -->
     <script>
         // Estado da aplicação: armazena a lista de objetos { id, nome, pontos }
@@ -111,6 +210,140 @@
         const btnZerarTudo = document.getElementById('btn-zerar-tudo');
         const statusSalvamentoEl = document.getElementById('status-salvamento');
         const btnLimparCache = document.getElementById('btn-limpar-cache');
+
+        // Referências do Modal de Confirmação
+        const modalConfirmacao = document.getElementById('modal-confirmacao');
+        const modalTitulo = document.getElementById('modal-titulo');
+        const modalMensagem = document.getElementById('modal-mensagem');
+        const btnModalCancelar = document.getElementById('btn-modal-cancelar');
+        const btnModalConfirmar = document.getElementById('btn-modal-confirmar');
+        let acaoConfirmacaoPendente = null;
+
+        // Referências do Modal de Modificar Pontos
+        const modalModificarPontos = document.getElementById('modal-modificar-pontos');
+        const modificarPontosNome = document.getElementById('modificar-pontos-nome');
+        const formModificarPontos = document.getElementById('form-modificar-pontos');
+        const inputValorPontos = document.getElementById('input-valor-pontos');
+        const erroValorPontos = document.getElementById('erro-valor-pontos');
+        const btnModificarCancelar = document.getElementById('btn-modificar-cancelar');
+        const btnOpSomar = document.getElementById('btn-op-somar');
+        const btnOpSubtrair = document.getElementById('btn-op-subtrair');
+        let idJogadorModificando = null;
+        let operacaoPontos = 1; // 1 = Adicionar, -1 = Remover
+
+        // Referências do Modal de Histórico
+        const modalHistorico = document.getElementById('modal-historico');
+        const historicoNome = document.getElementById('historico-nome');
+        const btnFecharHistorico = document.getElementById('btn-fechar-historico');
+        const listaHistorico = document.getElementById('lista-historico');
+        const historicoVazio = document.getElementById('historico-vazio');
+
+        /**
+         * Abre o modal de confirmação para ações críticas (excluir/zerar).
+         */
+        function abrirModalConfirmacao(titulo, mensagem, callbackConfirmar) {
+            modalTitulo.textContent = titulo;
+            modalMensagem.textContent = mensagem;
+            acaoConfirmacaoPendente = callbackConfirmar;
+            modalConfirmacao.classList.remove('hidden');
+        }
+
+        /**
+         * Fecha o modal de confirmação.
+         */
+        function fecharModalConfirmacao() {
+            modalConfirmacao.classList.add('hidden');
+            acaoConfirmacaoPendente = null;
+        }
+
+        /**
+         * Define se a modificação de pontos será soma (1) ou subtração (-1).
+         * @param {number} op - 1 para adicionar, -1 para remover.
+         */
+        function definirOperacaoPontos(op) {
+            operacaoPontos = op;
+            if (op === 1) {
+                btnOpSomar.className = 'py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5 bg-emerald-50 border-emerald-500 text-emerald-700';
+                btnOpSubtrair.className = 'py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5 bg-slate-50 border-slate-200 text-slate-600';
+            } else {
+                btnOpSomar.className = 'py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5 bg-slate-50 border-slate-200 text-slate-600';
+                btnOpSubtrair.className = 'py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer flex items-center justify-center gap-1.5 bg-rose-50 border-rose-500 text-rose-700';
+            }
+        }
+
+        /**
+         * Abre o modal para modificar os pontos de um jogador.
+         * @param {number} id - ID único do participante.
+         */
+        function abrirModalModificarPontos(id) {
+            const pessoa = participantes.find(p => p.id === id);
+            if (!pessoa) return;
+
+            idJogadorModificando = id;
+            modificarPontosNome.textContent = `${pessoa.nome} (atual: ${pessoa.pontos})`;
+            inputValorPontos.value = '';
+            erroValorPontos.classList.add('hidden');
+            definirOperacaoPontos(1);
+            modalModificarPontos.classList.remove('hidden');
+            setTimeout(() => inputValorPontos.focus(), 50);
+        }
+
+        /**
+         * Fecha o modal de modificar pontos.
+         */
+        function fecharModalModificarPontos() {
+            modalModificarPontos.classList.add('hidden');
+            idJogadorModificando = null;
+        }
+
+        /**
+         * Abre o modal com o histórico de pontos de um jogador.
+         * @param {number} id - ID único do participante.
+         */
+        function abrirModalHistorico(id) {
+            const pessoa = participantes.find(p => p.id === id);
+            if (!pessoa) return;
+
+            historicoNome.textContent = `${pessoa.nome} • Total: ${pessoa.pontos}`;
+            listaHistorico.innerHTML = '';
+
+            const historico = Array.isArray(pessoa.historico) ? pessoa.historico : [];
+
+            if (historico.length === 0) {
+                historicoVazio.classList.remove('hidden');
+            } else {
+                historicoVazio.classList.add('hidden');
+                // Exibe os registros mais recentes primeiro
+                [...historico].reverse().forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-center justify-between p-3 bg-slate-50 border border-slate-100 rounded-xl';
+
+                    const dataEl = document.createElement('span');
+                    dataEl.className = 'text-xs text-slate-500';
+                    dataEl.textContent = item.data;
+
+                    const valorEl = document.createElement('span');
+                    const isPositivo = item.valor > 0;
+                    const corValor = isPositivo ? 'text-emerald-600' : (item.valor < 0 ? 'text-rose-600' : 'text-slate-600');
+                    const sinal = isPositivo ? '+' : '';
+                    valorEl.className = `text-sm font-bold tabular-nums ${corValor}`;
+                    valorEl.textContent = item.descricao ? item.descricao : `${sinal}${item.valor}`;
+
+                    li.appendChild(dataEl);
+                    li.appendChild(valorEl);
+                    listaHistorico.appendChild(li);
+                });
+            }
+
+            modalHistorico.classList.remove('hidden');
+        }
+
+        /**
+         * Fecha o modal de histórico.
+         */
+        function fecharModalHistorico() {
+            modalHistorico.classList.add('hidden');
+        }
 
         /**
          * Carrega os dados salvos no localStorage ao iniciar a página.
@@ -179,7 +412,8 @@
             const novaPessoa = {
                 id: Date.now() + Math.floor(Math.random() * 1000),
                 nome: nomeLimpo,
-                pontos: 0
+                pontos: 0,
+                historico: []
             };
 
             participantes.push(novaPessoa);
@@ -200,6 +434,14 @@
             if (!pessoa) return;
 
             pessoa.pontos += valor;
+            if (!Array.isArray(pessoa.historico)) {
+                pessoa.historico = [];
+            }
+            pessoa.historico.push({
+                valor: valor,
+                data: new Date().toLocaleString('pt-BR')
+            });
+
             salvarDados();
             renderizarLista(id);
         }
@@ -209,18 +451,44 @@
          * @param {number} id - ID único do participante.
          */
         function removerPessoa(id) {
-            participantes = participantes.filter(p => p.id !== id);
-            salvarDados();
-            renderizarLista();
+            const pessoa = participantes.find(p => p.id === id);
+            if (!pessoa) return;
+
+            abrirModalConfirmacao(
+                'Excluir jogador',
+                `Tem certeza que deseja excluir "${pessoa.nome}" da lista?`,
+                () => {
+                    participantes = participantes.filter(p => p.id !== id);
+                    salvarDados();
+                    renderizarLista();
+                }
+            );
         }
 
         /**
          * Zera a pontuação de todos os participantes.
          */
         function zerarTodosPontos() {
-            participantes.forEach(p => p.pontos = 0);
-            salvarDados();
-            renderizarLista();
+            abrirModalConfirmacao(
+                'Zerar todos os pontos',
+                'Tem certeza que deseja zerar a pontuação de todos os jogadores?',
+                () => {
+                    const dataAgora = new Date().toLocaleString('pt-BR');
+                    participantes.forEach(p => {
+                        if (p.pontos !== 0) {
+                            if (!Array.isArray(p.historico)) p.historico = [];
+                            p.historico.push({
+                                valor: -p.pontos,
+                                descricao: 'Pontos zerados',
+                                data: dataAgora
+                            });
+                        }
+                        p.pontos = 0;
+                    });
+                    salvarDados();
+                    renderizarLista();
+                }
+            );
         }
 
         /**
@@ -271,24 +539,28 @@
                 const controlesDiv = document.createElement('div');
                 controlesDiv.className = 'flex items-center justify-between sm:justify-end gap-2';
 
-                // Botão -1
-                const btnMenos1 = document.createElement('button');
-                btnMenos1.className = 'w-9 h-9 rounded-lg bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-700 font-bold text-lg flex items-center justify-center transition cursor-pointer';
-                btnMenos1.textContent = '−';
-                btnMenos1.title = 'Remover 1 ponto';
-                btnMenos1.addEventListener('click', () => alterarPontos(pessoa.id, -1));
-
                 // Visor de Pontos
                 const pontosEl = document.createElement('span');
                 pontosEl.className = `w-14 text-center font-bold text-xl tabular-nums ${corPontos} ${classeAnimacao}`;
                 pontosEl.textContent = pessoa.pontos;
 
-                // Botão +1
-                const btnMais1 = document.createElement('button');
-                btnMais1.className = 'w-9 h-9 rounded-lg bg-emerald-100 hover:bg-emerald-200 active:scale-95 text-emerald-700 font-bold text-lg flex items-center justify-center transition cursor-pointer';
-                btnMais1.textContent = '+';
-                btnMais1.title = 'Adicionar 1 ponto';
-                btnMais1.addEventListener('click', () => alterarPontos(pessoa.id, 1));
+                // Botão Modificar Pontos
+                const btnModificar = document.createElement('button');
+                btnModificar.className = 'px-3 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 font-semibold text-xs transition cursor-pointer';
+                btnModificar.textContent = 'Modificar pontos';
+                btnModificar.title = 'Adicionar ou remover pontos';
+                btnModificar.addEventListener('click', () => abrirModalModificarPontos(pessoa.id));
+
+                // Botão Histórico
+                const btnHistorico = document.createElement('button');
+                btnHistorico.className = 'p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer';
+                btnHistorico.title = 'Ver histórico de pontos';
+                btnHistorico.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                    </svg>
+                `;
+                btnHistorico.addEventListener('click', () => abrirModalHistorico(pessoa.id));
 
                 // Botão Excluir
                 const btnRemover = document.createElement('button');
@@ -301,9 +573,9 @@
                 `;
                 btnRemover.addEventListener('click', () => removerPessoa(pessoa.id));
 
-                controlesDiv.appendChild(btnMenos1);
                 controlesDiv.appendChild(pontosEl);
-                controlesDiv.appendChild(btnMais1);
+                controlesDiv.appendChild(btnModificar);
+                controlesDiv.appendChild(btnHistorico);
                 controlesDiv.appendChild(btnRemover);
 
                 li.appendChild(infoDiv);
@@ -326,6 +598,64 @@
 
         btnZerarTudo.addEventListener('click', zerarTodosPontos);
         btnLimparCache.addEventListener('click', limparCache);
+
+        // Eventos do Modal de Confirmação
+        btnModalCancelar.addEventListener('click', fecharModalConfirmacao);
+        btnModalConfirmar.addEventListener('click', () => {
+            if (typeof acaoConfirmacaoPendente === 'function') {
+                acaoConfirmacaoPendente();
+            }
+            fecharModalConfirmacao();
+        });
+        modalConfirmacao.addEventListener('click', (event) => {
+            if (event.target === modalConfirmacao) {
+                fecharModalConfirmacao();
+            }
+        });
+
+        // Eventos do Modal de Modificar Pontos
+        btnOpSomar.addEventListener('click', () => {
+            definirOperacaoPontos(1);
+            inputValorPontos.focus();
+        });
+        btnOpSubtrair.addEventListener('click', () => {
+            definirOperacaoPontos(-1);
+            inputValorPontos.focus();
+        });
+        btnModificarCancelar.addEventListener('click', fecharModalModificarPontos);
+        modalModificarPontos.addEventListener('click', (event) => {
+            if (event.target === modalModificarPontos) {
+                fecharModalModificarPontos();
+            }
+        });
+        inputValorPontos.addEventListener('input', () => {
+            if (!erroValorPontos.classList.contains('hidden')) {
+                erroValorPontos.classList.add('hidden');
+            }
+        });
+        formModificarPontos.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const valorDigitado = Number(inputValorPontos.value);
+            if (inputValorPontos.value.trim() === '' || Number.isNaN(valorDigitado) || valorDigitado === 0) {
+                erroValorPontos.classList.remove('hidden');
+                inputValorPontos.focus();
+                return;
+            }
+            // Se o usuário digitar um número negativo manualmente, respeita o sinal; senão usa o botão selecionado
+            const valorFinal = valorDigitado < 0 ? valorDigitado : valorDigitado * operacaoPontos;
+            if (idJogadorModificando !== null) {
+                alterarPontos(idJogadorModificando, valorFinal);
+            }
+            fecharModalModificarPontos();
+        });
+
+        // Eventos do Modal de Histórico
+        btnFecharHistorico.addEventListener('click', fecharModalHistorico);
+        modalHistorico.addEventListener('click', (event) => {
+            if (event.target === modalHistorico) {
+                fecharModalHistorico();
+            }
+        });
 
         // Inicializa ao carregar a página
         window.addEventListener('load', carregarDados);
